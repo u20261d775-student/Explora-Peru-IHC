@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explora Perú - Plataforma Turística</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- =========================================================
+       SECCIÓN DE SELECCIÓN DE PERFIL (TURISTA / EMPRESA)
+  ========================================================= -->
+  <section id="role-selector-section" class="role-selector-container">
+    <div class="role-selector-card">
+      <div class="role-brand">
+        <i class="fa-solid fa-compass"></i>
+        <h1>Explora Perú</h1>
+        <p>Elige cómo deseas ingresar a la plataforma</p>
+      </div>
+
+      <div class="role-options-grid">
+        <!-- Tarjeta Opción Turista -->
+        <div id="card-role-turista" class="role-option active" onclick="switchRole('turista')">
+          <div class="role-option-icon">
+            <i class="fa-solid fa-suitcase-rolling"></i>
+          </div>
+          <h3>Soy Turista</h3>
+          <p>Busca tours, explora destinos, revisa tu maleta y chatea con nuestra IA.</p>
+          <span class="role-badge-select">Vista activa</span>
+        </div>
+
+        <!-- Tarjeta Opción Empresa de Tours -->
+        <div id="card-role-empresa" class="role-option" onclick="switchRole('empresa')">
+          <div class="role-option-icon">
+            <i class="fa-solid fa-building"></i>
+          </div>
+          <h3>Empresa de Tours</h3>
+          <p>Gestiona tus paquetes, ventas realizadas, reseñas y próximos destinos.</p>
+          <span class="role-badge-select">Cambiar a Empresa</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       WIREFRAME 1: VISTA TURISTAS
+  ========================================================= -->
+  <div id="view-turista" class="app-container">
+    
+    <!-- Encabezado Turista -->
+    <header class="header-turista">
+      <div class="search-box">
+        <input type="text" id="search-turista" placeholder="Busca tu tour" onkeyup="filterTours('turista')" />
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+      </div>
+      
+      <button class="icon-btn badge-btn" title="Paquetes adquiridos" onclick="openModal('modal-maleta-turista')">
+        <i class="fa-solid fa-suitcase"></i>
+        <span class="badge" id="turista-bag-count">2</span>
+      </button>
+
+      <button class="icon-btn menu-square" title="Menú" onclick="toggleDrawer('drawer-turista')">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </header>
+
+    <!-- Menú Lateral (3 rayas horizontales - Turista) -->
+    <aside id="drawer-turista" class="side-drawer">
+      <div class="drawer-header">
+        <h3>Menú Turista</h3>
+        <button onclick="toggleDrawer('drawer-turista')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <ul>
+        <li><a href="#sec-categorias" onclick="toggleDrawer('drawer-turista')"><i class="fa-solid fa-layer-group"></i> Categorías</a></li>
+        <li><a href="#sec-mas-vendido" onclick="toggleDrawer('drawer-turista')"><i class="fa-solid fa-fire"></i> Lo más vendido</a></li>
+        <li><a href="#" onclick="openInfoModal('Configuración', 'Ajusta tu idioma, moneda (PEN / USD) y notificaciones de ofertas.'); toggleDrawer('drawer-turista')"><i class="fa-solid fa-gear"></i> Configuración</a></li>
+        <li><a href="#sec-footer" onclick="toggleDrawer('drawer-turista')"><i class="fa-solid fa-circle-question"></i> Centro de ayuda</a></li>
+        <li><a href="#role-selector-section" onclick="switchRole('empresa'); toggleDrawer('drawer-turista')"><i class="fa-solid fa-repeat"></i> Cambiar a Modo Empresa</a></li>
+      </ul>
+    </aside>
+
+    <!-- Contenido Principal Turista -->
+    <main class="main-content" id="inicio-turista">
+      
+      <!-- Sección Categorías -->
+      <section id="sec-categorias" class="section-block">
+        <h2 class="section-title">Categorías</h2>
+        <div class="cards-grid">
+          
+          <article class="tour-card searchable-item" data-title="Tours familiar">
+            <img src="https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=600&q=80" alt="Tours familiar en Cusco" />
+            <div class="card-body">
+              <h3>Tours familiar</h3>
+              <button class="btn-check" title="Acceder a Tours familiar" onclick="openInfoModal('Tours Familiar', 'Paquetes diseñados para todas las edades con transporte privado, guías certificados y paradas cómodas en Cusco, Paracas y Arequipa.')">
+                <i class="fa-solid fa-check"></i>
+              </button>
+            </div>
+          </article>
+
+          <article class="tour-card searchable-item" data-title="Tours pareja">
+            <img src="https://images.unsplash.com/photo-1587595431973-160d0d94add1?auto=format&fit=crop&w=600&q=80" alt="Tours pareja romántico" />
+            <div class="card-body">
+              <h3>Tours pareja</h3>
+              <button class="btn-check" title="Acceder a Tours pareja" onclick="openInfoModal('Tours Pareja', 'Escapadas románticas, cenas frente al mar en Máncora, glamping en el Valle Sagrado y atardeceres inolvidables.')">
+                <i class="fa-solid fa-check"></i>
+              </button>
+            </div>
+          </article>
+
+          <article class="tour-card searchable-item" data-title="Tours amigos">
+            <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=600&q=80" alt="Tours amigos aventura" />
+            <div class="card-body">
+              <h3>Tours amigos</h3>
+              <button class="btn-check" title="Acceder a Tours amigos" onclick="openInfoModal('Tours Amigos', 'Rutas grupales llenas de energía, trekking a la Laguna Humantay, sandboarding en Huacachina y vida nocturna.')">
+                <i class="fa-solid fa-check"></i>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Sección Lo Más Vendido -->
+      <section id="sec-mas-vendido" class="section-block">
+        <h2 class="section-title">Lo más vendido</h2>
+        <div class="cards-grid">
+
+          <article class="tour-card searchable-item" data-title="Un paseo de chill">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" alt="Un paseo de chill" />
+            <div class="card-body">
+              <h3>Un paseo de chill</h3>
+              <button class="btn-accent" onclick="openTourDetail('Un paseo de chill', 'S/ 280', 'Relájate en playas tranquilas del norte peruano con todo incluido, traslados y tardes libres sin prisas.')">
+                Conoce más
+              </button>
+            </div>
+          </article>
+
+          <article class="tour-card searchable-item" data-title="Aventura en la selva">
+            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80" alt="Aventura en la selva" />
+            <div class="card-body">
+              <h3>Aventura en la selva</h3>
+              <button class="btn-accent" onclick="openTourDetail('Aventura en la selva', 'S/ 450', 'Explora la Amazonía en Tambopata o Iquitos: avistamiento de fauna, paseos en bote al amanecer y caminatas nocturnas.')">
+                Conoce más
+              </button>
+            </div>
+          </article>
+
+          <article class="tour-card searchable-item" data-title="Frenesí total">
+            <img src="https://images.unsplash.com/photo-1533587851505-d119e13fa0d7?auto=format&fit=crop&w=600&q=80" alt="Frenesí total" />
+            <div class="card-body">
+              <h3>Frenesí total</h3>
+              <button class="btn-accent" onclick="openTourDetail('Frenesí total', 'S/ 520', 'Adrenalina pura: canotaje en Lunahuaná, zipline, tubulares en el desierto y rutas de alta montaña.')">
+                Conoce más
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Sector Inferior Dividido en 3 -->
+      <footer id="sec-footer" class="footer-three-cols">
+        <div class="footer-col" onclick="openInfoModal('Centro de Ayuda', '¿Necesitas reprogramar un tour o consultar políticas de equipaje? Escríbenos a soporte@exploraperu.pe o usa el asistente IA.')">
+          <i class="fa-solid fa-headset"></i>
+          <h4>Centro de Ayuda</h4>
+          <p>Soporte 24/7 para viajeros</p>
+        </div>
+
+        <div class="footer-col" onclick="openModal('modal-quejas')">
+          <i class="fa-solid fa-book-open"></i>
+          <h4>Libro de quejas</h4>
+          <p>Registra reclamos o sugerencias</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Síguenos en redes</h4>
+          <div class="social-icons">
+            <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://tiktok.com" target="_blank" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="https://youtube.com" target="_blank" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+      </footer>
+
+    </main>
+
+    <!-- Barra de Navegación Inferior Turista (5 Íconos) -->
+    <nav class="bottom-nav nav-5">
+      <button class="nav-item" onclick="openModal('modal-ia')" title="Asistente IA">
+        <i class="fa-solid fa-headphones"></i>
+        <span>Asistente IA</span>
+      </button>
+
+      <button class="nav-item" onclick="openInfoModal('Destinos Disponibles', '• Cusco & Machu Picchu\n• Iquitos & Tambopata\n• Arequipa & Cañón del Colca\n• Huaraz & Cordillera Blanca\n• Paracas & Huacachina\n• Máncora & Punta Sal')" title="Todos los destinos">
+        <i class="fa-solid fa-plane"></i>
+        <span>Destinos</span>
+      </button>
+
+      <button class="nav-item active" onclick="scrollToTop()" title="Inicio">
+        <i class="fa-solid fa-house"></i>
+        <span>Inicio</span>
+      </button>
+
+      <button class="nav-item" onclick="openInfoModal('Actividades Disponibles', '• Trekking y montañismo\n• Sandboarding y tubulares\n• Canotaje y kayak\n• Tours gastronómicos\n• Avistamiento de aves y delfines rosados')" title="Actividades">
+        <i class="fa-solid fa-person-hiking"></i>
+        <span>Actividades</span>
+      </button>
+
+      <button class="nav-item" onclick="openInfoModal('Mi Cuenta (Turista)', 'Usuario: Camila Mendoza\nNivel: Viajera Exploradora\nTours completados: 4\nPuntos acumulados: 1,250 pts')" title="Perfil del usuario">
+        <i class="fa-solid fa-user"></i>
+        <span>Cuenta</span>
+      </button>
+    </nav>
+  </div>
+
+
+  <!-- =========================================================
+       WIREFRAME 2: VISTA EMPRESAS DE TOURS
+  ========================================================= -->
+  <div id="view-empresa" class="app-container hidden">
+    
+    <!-- Encabezado Empresa -->
+    <header class="header-empresa">
+      <button class="icon-btn badge-btn" title="Ventas realizadas" onclick="openModal('modal-ventas-empresa')">
+        <i class="fa-solid fa-suitcase"></i>
+        <span class="badge">14</span>
+      </button>
+
+      <h1 class="brand-title">Explora Perú</h1>
+
+      <button class="icon-btn menu-square" title="Menú Empresa" onclick="toggleDrawer('drawer-empresa')">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </header>
+
+    <!-- Menú Lateral (3 rayas horizontales - Empresa) -->
+    <aside id="drawer-empresa" class="side-drawer">
+      <div class="drawer-header">
+        <h3>Gestión Empresa</h3>
+        <button onclick="toggleDrawer('drawer-empresa')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <ul>
+        <li><a href="#empresa-panel" onclick="toggleDrawer('drawer-empresa')"><i class="fa-solid fa-boxes-stacked"></i> Mis paquetes y categorías</a></li>
+        <li><a href="#" onclick="openModal('modal-ventas-empresa'); toggleDrawer('drawer-empresa')"><i class="fa-solid fa-chart-line"></i> Paquetes más vendidos</a></li>
+        <li><a href="#" onclick="openInfoModal('Configuración de Agencia', 'Gestiona tu RUC, cuentas bancarias de cobro, horarios de atención y permisos de guías.'); toggleDrawer('drawer-empresa')"><i class="fa-solid fa-gear"></i> Configuración</a></li>
+        <li><a href="#" onclick="openInfoModal('Centro de Ayuda Empresas', 'Soporte comercial para agencias aliadas: soporte-empresas@exploraperu.pe'); toggleDrawer('drawer-empresa')"><i class="fa-solid fa-circle-question"></i> Centro de ayuda</a></li>
+        <li><a href="#role-selector-section" onclick="switchRole('turista'); toggleDrawer('drawer-empresa')"><i class="fa-solid fa-repeat"></i> Cambiar a Modo Turista</a></li>
+      </ul>
+    </aside>
+
+    <!-- Contenido Principal Empresa -->
+    <main class="main-content">
+      
+      <!-- Buscador Empresa -->
+      <div class="empresa-search-wrapper">
+        <div class="search-box full-width">
+          <input type="text" id="search-empresa" placeholder="Busca tu tour" onkeyup="filterTours('empresa')" />
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        </div>
+      </div>
+
+      <!-- Cuadrícula 2x2 (4 Secciones) -->
+      <section id="empresa-panel" class="empresa-grid-2x2">
+        
+        <div class="empresa-square searchable-empresa" data-title="Agrega paquetes" onclick="openModal('modal-add-paquete')">
+          <div class="square-icon"><i class="fa-solid fa-plus-circle"></i></div>
+          <h3>Agrega paquetes</h3>
+          <p>Publica nuevas rutas, precios y cupos</p>
+        </div>
+
+        <div class="empresa-square searchable-empresa" data-title="Agrega fotos o videos" onclick="openModal('modal-add-media')">
+          <div class="square-icon"><i class="fa-solid fa-photo-film"></i></div>
+          <h3>Agrega fotos o videos</h3>
+          <p>Actualiza la galería visual de tus tours</p>
+        </div>
+
+        <div class="empresa-square searchable-empresa" data-title="Comparte reseña de tus clientes" onclick="openModal('modal-add-resena')">
+          <div class="square-icon"><i class="fa-solid fa-star-half-stroke"></i></div>
+          <h3>Comparte reseña de tus clientes</h3>
+          <p>Destaca testimonios reales de viajeros</p>
+        </div>
+
+        <div class="empresa-square searchable-empresa" data-title="Próximo destino" onclick="openModal('modal-proximo-destino')">
+          <div class="square-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+          <h3>Próximo destino</h3>
+          <p>Programa tu siguiente salida grupal</p>
+        </div>
+
+      </section>
+
+      <!-- Barra Grande: Información de Contacto -->
+      <section class="contact-bar-large">
+        <div class="contact-bar-info">
+          <h3><i class="fa-solid fa-address-card"></i> Información de contacto</h3>
+          <p id="empresa-contact-text">Agencia Andes Travel Perú • Tel: +51 984 123 456 • contacto@andestravel.pe • Av. El Sol 450, Cusco</p>
+        </div>
+        <button class="btn-accent" onclick="openModal('modal-edit-contacto')">Editar datos</button>
+      </section>
+
+    </main>
+
+    <!-- Barra de Navegación Inferior Empresa (3 Íconos) -->
+    <nav class="bottom-nav nav-3">
+      <button class="nav-item" onclick="openInfoModal('Destinos de la Empresa', 'Destinos activos publicados por tu agencia:\n1. Valle Sagrado VIP (Cusco)\n2. Laguna 69 Full Day (Huaraz)\n3. Reserva Tambopata 3D/2N (Madre de Dios)')" title="Destinos de la empresa">
+        <i class="fa-solid fa-plane"></i>
+        <span>Mis Destinos</span>
+      </button>
+
+      <button class="nav-item active" onclick="scrollToTop()" title="Inicio Empresa">
+        <i class="fa-solid fa-house"></i>
+        <span>Inicio</span>
+      </button>
+
+      <button class="nav-item" onclick="openInfoModal('Mi Cuenta (Empresa)', 'Razón Social: Andes Travel Perú S.A.C.\nRUC: 20601234567\nEstado: Agencia Verificada ✔\nCalificación promedio: 4.9 ★')" title="Mi cuenta empresa">
+        <i class="fa-solid fa-user"></i>
+        <span>Mi Cuenta</span>
+      </button>
+    </nav>
+  </div>
+
+
+  <!-- =========================================================
+       MODALES INTERACTIVOS
+  ========================================================= -->
+
+  <!-- Modal Maleta Turista -->
+  <div id="modal-maleta-turista" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-suitcase"></i> Mis Paquetes Adquiridos</h3>
+        <button onclick="closeModal('modal-maleta-turista')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="lista-paquetes-adquiridos">
+        <div class="list-item">
+          <div>
+            <strong>Aventura en la selva</strong>
+            <small>Fecha: 18 de Octubre • 2 personas</small>
+          </div>
+          <span class="status-pill">Confirmado</span>
+        </div>
+        <div class="list-item">
+          <div>
+            <strong>Un paseo de chill</strong>
+            <small>Fecha: 04 de Noviembre • 1 persona</small>
+          </div>
+          <span class="status-pill">Confirmado</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Detalle Tour & Compra -->
+  <div id="modal-tour-detail" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="detail-title">Título del Tour</h3>
+        <button onclick="closeModal('modal-tour-detail')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <p id="detail-desc"></p>
+        <p class="price-tag">Precio por persona: <strong id="detail-price"></strong></p>
+        <button class="btn-accent full-btn" onclick="reservarTour()">Agregar a mi maleta</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Asistente IA -->
+  <div id="modal-ia" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-headphones"></i> Asistente IA - Explora Perú</h3>
+        <button onclick="closeModal('modal-ia')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div id="chat-box" class="chat-box">
+          <div class="bot-msg">¡Hola! Soy tu guía virtual de Explora Perú. Pregúntame sobre climas, rutas, precios o qué llevar en tu maleta.</div>
+        </div>
+        <form class="chat-form" onsubmit="sendIaMessage(event)">
+          <input type="text" id="ia-input" placeholder="Escribe tu duda aquí..." required />
+          <button type="submit" class="btn-accent"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Libro de Quejas -->
+  <div id="modal-quejas" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-book-open"></i> Libro de Quejas y Reclamaciones</h3>
+        <button onclick="closeModal('modal-quejas')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form class="modal-body form-stack" onsubmit="submitSimpleForm(event, 'modal-quejas', 'Tu registro ha sido enviado correctamente con código #EP-2026.')">
+        <input type="text" placeholder="Nombre completo" required />
+        <input type="email" placeholder="Correo electrónico" required />
+        <textarea rows="3" placeholder="Describe tu queja o sugerencia..." required></textarea>
+        <button type="submit" class="btn-accent">Enviar registro</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Ventas Realizadas (Empresa) -->
+  <div id="modal-ventas-empresa" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-suitcase"></i> Ventas Realizadas</h3>
+        <button onclick="closeModal('modal-ventas-empresa')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="list-item">
+          <div>
+            <strong>Valle Sagrado VIP (x3 boletos)</strong>
+            <small>Cliente: Carlos Ruiz • Total: S/ 1,050</small>
+          </div>
+          <span class="status-pill">Pagado</span>
+        </div>
+        <div class="list-item">
+          <div>
+            <strong>Laguna 69 Full Day (x2 boletos)</strong>
+            <small>Cliente: Sofía Torres • Total: S/ 320</small>
+          </div>
+          <span class="status-pill">Pagado</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Agrega Paquetes (Empresa) -->
+  <div id="modal-add-paquete" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Agrega Paquetes</h3>
+        <button onclick="closeModal('modal-add-paquete')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form class="modal-body form-stack" onsubmit="submitSimpleForm(event, 'modal-add-paquete', '¡Nuevo paquete turístico publicado en Explora Perú!')">
+        <input type="text" placeholder="Nombre del paquete (ej. Tour Paracas)" required />
+        <select required>
+          <option value="">Selecciona categoría</option>
+          <option>Tours familiar</option>
+          <option>Tours pareja</option>
+          <option>Tours amigos</option>
+        </select>
+        <input type="number" placeholder="Precio en Soles (S/)" required />
+        <button type="submit" class="btn-accent">Publicar paquete</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Agrega Fotos o Videos (Empresa) -->
+  <div id="modal-add-media" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Agrega Fotos o Videos</h3>
+        <button onclick="closeModal('modal-add-media')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form class="modal-body form-stack" onsubmit="submitSimpleForm(event, 'modal-add-media', 'Multimedia subida a la galería de tu agencia.')">
+        <input type="text" placeholder="Título del álbum o destino" required />
+        <input type="file" accept="image/*,video/*" required />
+        <button type="submit" class="btn-accent">Subir archivos</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Comparte Reseña (Empresa) -->
+  <div id="modal-add-resena" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Comparte Reseña de tus Clientes</h3>
+        <button onclick="closeModal('modal-add-resena')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form class="modal-body form-stack" onsubmit="submitSimpleForm(event, 'modal-add-resena', 'Reseña destacada publicada en tu perfil.')">
+        <input type="text" placeholder="Nombre del cliente" required />
+        <textarea rows="3" placeholder="Testimonio del cliente..." required></textarea>
+        <button type="submit" class="btn-accent">Publicar reseña</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Próximo Destino (Empresa) -->
+  <div id="modal-proximo-destino" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Próximo Destino</h3>
+        <button onclick="closeModal('modal-proximo-destino')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form class="modal-body form-stack" onsubmit="submitSimpleForm(event, 'modal-proximo-destino', 'Próxima salida programada con éxito.')">
+        <input type="text" placeholder="Destino (ej. Chachapoyas - Gocta)" required />
+        <input type="date" required />
+        <input type="number" placeholder="Cupos disponibles" required />
+        <button type="submit" class="btn-accent">Guardar salida</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Editar Información de Contacto (Empresa) -->
+  <div id="modal-edit-contacto" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Editar Información de Contacto</h3>
+        <button onclick="closeModal('modal-edit-contacto')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form class="modal-body form-stack" onsubmit="updateContactInfo(event)">
+        <input type="text" id="input-contact-text" value="Agencia Andes Travel Perú • Tel: +51 984 123 456 • contacto@andestravel.pe • Av. El Sol 450, Cusco" required />
+        <button type="submit" class="btn-accent">Actualizar barra de contacto</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Informativo Genérico -->
+  <div id="modal-info" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="info-modal-title">Información</h3>
+        <button onclick="closeModal('modal-info')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <p id="info-modal-body" style="white-space: pre-line;"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

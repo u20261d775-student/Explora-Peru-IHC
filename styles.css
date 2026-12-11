@@ -1,0 +1,736 @@
+:root {
+  --color-bg: #FFFFFF;          /* Dominante: Blanco */
+  --color-surface: #FFF8F8;     /* Superficie suave */
+  --color-secondary: #F26B6B;   /* Secundario: Rojo claro */
+  --color-secondary-soft: #FDE8E8;
+  --color-accent: #FFD43B;      /* Acento: Amarillo */
+  --color-accent-hover: #FCC419;
+  --color-text: #2B2D42;
+  --color-muted: #6C757D;
+  --border-radius: 14px;
+  --shadow: 0 4px 14px rgba(242, 107, 107, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  padding-bottom: 85px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================================================
+   SECCIÓN DE SELECCIÓN DE PERFIL (TURISTA / EMPRESA)
+========================================================= */
+.role-selector-container {
+  background-color: var(--color-secondary-soft);
+  border-bottom: 2px solid var(--color-secondary);
+  padding: 22px 16px;
+}
+
+.role-selector-card {
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.role-brand {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.role-brand i {
+  font-size: 2rem;
+  color: var(--color-secondary);
+}
+
+.role-brand h1 {
+  font-size: 1.6rem;
+  color: var(--color-secondary);
+  font-weight: 800;
+}
+
+.role-brand p {
+  font-size: 0.92rem;
+  color: var(--color-muted);
+}
+
+.role-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.role-option {
+  background-color: #FFFFFF;
+  border: 2px solid transparent;
+  border-radius: var(--border-radius);
+  padding: 18px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: 0.25s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.role-option:hover {
+  border-color: var(--color-secondary);
+  transform: translateY(-2px);
+}
+
+.role-option.active {
+  border-color: var(--color-secondary);
+  background-color: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(242, 107, 107, 0.25);
+}
+
+.role-option-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: var(--color-secondary-soft);
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+
+.role-option.active .role-option-icon {
+  background-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+.role-option h3 {
+  font-size: 1.1rem;
+  color: var(--color-text);
+}
+
+.role-option p {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  max-width: 340px;
+}
+
+.role-badge-select {
+  margin-top: 4px;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background-color: var(--color-secondary-soft);
+  color: var(--color-secondary);
+}
+
+.role-option.active .role-badge-select {
+  background-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+/* Contenedor principal */
+.app-container {
+  max-width: 1050px;
+  margin: 0 auto;
+  background-color: var(--color-bg);
+}
+
+/* =========================================================
+   HEADERS (TURISTA Y EMPRESA)
+========================================================= */
+.header-turista,
+.header-empresa {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  background-color: var(--color-bg);
+  border-bottom: 2px solid var(--color-secondary-soft);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.brand-title {
+  color: var(--color-secondary);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+/* Buscador */
+.search-box {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 10px 40px 10px 16px;
+  border: 2px solid var(--color-secondary);
+  border-radius: 25px;
+  font-size: 0.95rem;
+  outline: none;
+  background-color: var(--color-bg);
+}
+
+.search-box input:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(255, 212, 59, 0.35);
+}
+
+.search-icon {
+  position: absolute;
+  right: 15px;
+  color: var(--color-secondary);
+}
+
+/* Botones de iconos del encabezado */
+.icon-btn {
+  background-color: var(--color-secondary-soft);
+  color: var(--color-secondary);
+  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: 0.2s;
+}
+
+.icon-btn:hover {
+  background-color: var(--color-secondary);
+  color: #FFFFFF;
+}
+
+.menu-square {
+  border: 2px solid var(--color-secondary);
+  background-color: #FFFFFF;
+}
+
+.badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background-color: var(--color-accent);
+  color: var(--color-text);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 50%;
+}
+
+/* =========================================================
+   MENÚ DESPLEGABLE (3 RAYAS HORIZONTALES)
+========================================================= */
+.side-drawer {
+  position: fixed;
+  top: 0;
+  right: -290px;
+  width: 270px;
+  height: 100vh;
+  background-color: #FFFFFF;
+  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.15);
+  z-index: 200;
+  padding: 20px;
+  transition: right 0.3s ease;
+}
+
+.side-drawer.open {
+  right: 0;
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--color-secondary-soft);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  color: var(--color-secondary);
+}
+
+.drawer-header button {
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+  color: var(--color-secondary);
+}
+
+.side-drawer ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.side-drawer a {
+  text-decoration: none;
+  color: var(--color-text);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.side-drawer a:hover {
+  background-color: var(--color-secondary-soft);
+  color: var(--color-secondary);
+}
+
+/* =========================================================
+   SECCIONES TURISTA (CATEGORÍAS Y LO MÁS VENDIDO)
+========================================================= */
+.main-content {
+  padding: 20px;
+}
+
+.section-block {
+  margin-bottom: 32px;
+}
+
+.section-title {
+  font-size: 1.3rem;
+  color: var(--color-secondary);
+  margin-bottom: 14px;
+  border-left: 5px solid var(--color-accent);
+  padding-left: 10px;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.tour-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-secondary-soft);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s;
+}
+
+.tour-card:hover {
+  transform: translateY(-4px);
+}
+
+.tour-card img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.card-body h3 {
+  font-size: 1.05rem;
+  color: var(--color-text);
+}
+
+/* Botón Check (Categorías) */
+.btn-check {
+  background-color: var(--color-accent);
+  color: var(--color-text);
+  border: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s;
+}
+
+.btn-check:hover {
+  background-color: var(--color-secondary);
+  color: #FFFFFF;
+}
+
+/* Botón Acento Amarillo */
+.btn-accent {
+  background-color: var(--color-accent);
+  color: var(--color-text);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-accent:hover {
+  background-color: var(--color-accent-hover);
+}
+
+/* Footer Turista dividido en 3 */
+.footer-three-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  background-color: var(--color-secondary-soft);
+  padding: 18px;
+  border-radius: var(--border-radius);
+  text-align: center;
+}
+
+.footer-col {
+  background-color: #FFFFFF;
+  padding: 14px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 1px solid rgba(242, 107, 107, 0.25);
+  transition: 0.2s;
+}
+
+.footer-col:hover {
+  border-color: var(--color-secondary);
+}
+
+.footer-col > i {
+  font-size: 1.4rem;
+  color: var(--color-secondary);
+  margin-bottom: 6px;
+}
+
+.footer-col h4 {
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+
+.footer-col p {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.social-icons a {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--color-secondary);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: 0.2s;
+}
+
+.social-icons a:hover {
+  background-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+/* =========================================================
+   SECCIONES EMPRESA DE TOURS (GRID 2X2 Y BARRA CONTACTO)
+========================================================= */
+.empresa-search-wrapper {
+  margin-bottom: 22px;
+}
+
+.empresa-grid-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.empresa-square {
+  background-color: #FFFFFF;
+  border: 2px solid var(--color-secondary);
+  border-radius: var(--border-radius);
+  padding: 28px 18px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: 0.25s;
+}
+
+.empresa-square:hover {
+  background-color: var(--color-secondary-soft);
+  transform: translateY(-3px);
+}
+
+.square-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 12px;
+  background-color: var(--color-accent);
+  color: var(--color-text);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.empresa-square h3 {
+  font-size: 1.1rem;
+  color: var(--color-secondary);
+  margin-bottom: 6px;
+}
+
+.empresa-square p {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+/* Barra Grande de Información de Contacto */
+.contact-bar-large {
+  background-color: var(--color-secondary);
+  color: #FFFFFF;
+  padding: 20px 24px;
+  border-radius: var(--border-radius);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.contact-bar-info h3 {
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+
+.contact-bar-info p {
+  font-size: 0.9rem;
+  opacity: 0.95;
+}
+
+/* =========================================================
+   BARRAS DE NAVEGACIÓN INFERIOR (5 ÍCONOS Y 3 ÍCONOS)
+========================================================= */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #FFFFFF;
+  border-top: 2px solid var(--color-secondary);
+  display: grid;
+  padding: 8px 4px;
+  z-index: 90;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.nav-5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.nav-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.nav-item {
+  background: none;
+  border: none;
+  color: var(--color-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.nav-item i {
+  font-size: 1.25rem;
+}
+
+.nav-item.active,
+.nav-item:hover {
+  color: var(--color-secondary);
+}
+
+.nav-item.active i {
+  background-color: var(--color-accent);
+  color: var(--color-text);
+  padding: 6px 14px;
+  border-radius: 16px;
+}
+
+/* =========================================================
+   MODALES Y FORMULARIOS
+========================================================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 300;
+}
+
+.modal-card {
+  background-color: #FFFFFF;
+  width: 100%;
+  max-width: 440px;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.modal-header {
+  background-color: var(--color-secondary);
+  color: #FFFFFF;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header button {
+  background: none;
+  border: none;
+  color: #FFFFFF;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.modal-body {
+  padding: 18px;
+}
+
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-stack input,
+.form-stack select,
+.form-stack textarea {
+  padding: 10px 12px;
+  border: 1.5px solid #DDD;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #EEE;
+}
+
+.list-item small {
+  display: block;
+  color: var(--color-muted);
+}
+
+.status-pill {
+  background-color: var(--color-accent);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.price-tag {
+  margin: 12px 0;
+  font-size: 1.05rem;
+  color: var(--color-secondary);
+}
+
+.full-btn {
+  width: 100%;
+  padding: 10px;
+}
+
+/* Chat IA */
+.chat-box {
+  height: 190px;
+  overflow-y: auto;
+  background-color: var(--color-surface);
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bot-msg,
+.user-msg {
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  max-width: 85%;
+}
+
+.bot-msg {
+  background-color: var(--color-secondary-soft);
+  align-self: flex-start;
+}
+
+.user-msg {
+  background-color: var(--color-accent);
+  align-self: flex-end;
+}
+
+.chat-form {
+  display: flex;
+  gap: 8px;
+}
+
+.chat-form input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1.5px solid var(--color-secondary);
+  border-radius: 20px;
+}
+
+/* Responsivo para móviles */
+@media (max-width: 640px) {
+  .role-options-grid,
+  .footer-three-cols,
+  .empresa-grid-2x2 {
+    grid-template-columns: 1fr;
+  }
+}
